@@ -18,3 +18,953 @@ SerializationVersion: 1.1.0.1
 **********************
 Transcript started, output file is part4-session.log
 ]633;D;0]633;A]633;P;Cwd=D:\x5cproject\x5cEnterpricebot;18192fcc-0cbf-47bb-95fc-64473db288a4PS D:\project\Enterpricebot> ]633;B
+PS>echo "# enterprisebot-solution" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/sivakumaru2002/enterprisebot-solution.git
+git push -u origin main
+>> ParameterBinding(Out-File): name="InputObject"; value="# enterprisebot-solution"
+Initialized empty Git repository in D:/project/Enterpricebot/.git/
+
+[master (root-commit) eeb1f1a] first commit
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ create mode 100644 README.md
+
+
+Delta compression using up to 8 threads
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (3/3), 258 bytes | 258.00 KiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0
+To https://github.com/sivakumaru2002/enterprisebot-solution.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+]633;D;0]633;A]633;P;Cwd=D:\x5cproject\x5cEnterpricebot;18192fcc-0cbf-47bb-95fc-64473db288a4PS D:\project\Enterpricebot> ]633;B
+
+
+
+current logs:
+
+ support this feature.
+Defaulting debug container name to debugger-dml8w.
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab
+$ strace -f -s 200 -e trace=openat,connect $(for t in $(ls /proc/1/task); do echo -n "-p $t "; done) 2>&1 | head -60
+
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab
+$ 
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab
+$ 
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab
+$ 
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab
+$ strace -f -s 200 -e trace=openat,connect $(for t in $(ls /proc/1/task); do echo -n "-p $t "; done) 2>&1 | head -60
+ls: cannot access '/proc/1/task': No such file or directory
+D:\Drivers\git\Git\usr\bin\strace.exe: unknown option -- s
+Try `strace.exe --help' for more information.
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab
+$ kubectl -n debug-lab debug -it $(kubectl -n debug-lab get pod -l app=reporter -o name | head -1) \
+>   --image=nicolaka/netshoot --target=reporter --profile=sysadmin -- sh
+Targeting container "reporter". If you don't see processes from this container it may be because the container runtime doesn't support this feature.
+Defaulting debug container name to debugger-pdzrl.
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab
+$ kubectl -n debug-lab describe pod -l app=reporter | grep -A8 -i "debugger-pdzrl"
+  debugger-pdzrl:
+    Container ID:  containerd://8bb8bc6005a1625b071af112b9f4edfe70c60ca06e4fbb41e87ac97f8348645f
+    Image:         nicolaka/netshoot
+    Image ID:      docker.io/nicolaka/netshoot@sha256:7c6d613e96cbd29bc74f2d1d35035eeb2ec5e7b1cfbbc3277bd697bc3db7b40a
+    Port:          <none>
+    Host Port:     <none>
+    Command:
+      sh
+    State:          Running
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab
+$ kubectl get pods -n debug-lab
+NAME                        READY   STATUS      RESTARTS   AGE
+backend-b854bd95c-j4prx     1/1     Running     0          25m
+gateway-7f5f4bd597-8xrlt    1/1     Running     0          25m
+metrics-d644d866b-7scll     1/1     Running     0          25m
+migrate-2jlwc               0/1     Completed   0          28m
+reporter-54677cbb78-lmzpl   0/1     Running     0          11m
+reporter-845954fd47-9ldq7   0/1     Running     0          11m
+worker-55cd5c65dd-qlwvm     1/1     Running     0          16m
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab
+$ kubectl -n debug-lab attach -it reporter-54677cbb78-lmzpl -c debugger-pdzrl
+All commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+~ # strace -f -s 200 -e trace=openat,connect,read $(for t in $(ls /proc/1/task); do echo -n "-p $t "; done) 2>&1 | head -80
+strace: Process 1 attached with 12 threads
+strace: attach: ptrace(PTRACE_SEIZE, 11): Operation not permitted
+strace: attach: ptrace(PTRACE_SEIZE, 12): Operation not permitted
+strace: attach: ptrace(PTRACE_SEIZE, 13): Operation not permitted
+strace: attach: ptrace(PTRACE_SEIZE, 14): Operation not permitted
+strace: attach: ptrace(PTRACE_SEIZE, 15): Operation not permitted
+strace: attach: ptrace(PTRACE_SEIZE, 16): Operation not permitted
+strace: attach: ptrace(PTRACE_SEIZE, 17): Operation not permitted
+strace: attach: ptrace(PTRACE_SEIZE, 28): Operation not permitted
+strace: attach: ptrace(PTRACE_SEIZE, 29): Operation not permitted
+strace: attach: ptrace(PTRACE_SEIZE, 30): Operation not permitted
+strace: attach: ptrace(PTRACE_SEIZE, 31): Operation not permitted
+[pid    30] read(6, "GET /healthz HTTP/1.1\r\nHost: 10.244.0.31:8081\r\nUser-Agent: kube-probe/1.37\r\nAccept: */*\r\nConnection: close\r\n\r\n", 4096) = 110
+[pid    31] read(5, "\1\0\0\0\0\0\0\0", 8) = 8
+[pid    31] read(6, 0xc00028bae1, 1)    = -1 EAGAIN (Resource temporarily unavailable)
+[pid    30] read(6, "", 1)              = 0
+[pid    31] --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=1, si_uid=65532} ---
+[pid    31] --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=1, si_uid=65532} ---
+[pid    31] --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=1, si_uid=65532} ---
+[pid    17] read(6, "GET /healthz HTTP/1.1\r\nHost: 10.244.0.31:8081\r\nUser-Agent: kube-probe/1.37\r\nAccept: */*\r\nConnection: close\r\n\r\n", 4096) = 110
+[pid    17] --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=1, si_uid=65532} ---
+[pid    28] read(6, 0xc00028bc91, 1)    = -1 EAGAIN (Resource temporarily unavailable)
+[pid    28] --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=1, si_uid=65532} ---
+[pid    30] --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=1, si_uid=65532} ---
+[pid    28] --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=1, si_uid=65532} ---
+[pid    30] --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=1, si_uid=65532} ---
+[pid    30] --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=1, si_uid=65532} ---
+[pid    13] read(5, "\1\0\0\0\0\0\0\0", 8) = 8
+[pid    30] --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=1, si_uid=65532} ---
+[pid    17] connect(7, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("10.96.0.10")}, 16) = 0
+[pid    17] read(7 <unfinished ...>
+[pid    28] connect(8, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("10.96.0.10")}, 16 <unfinished ...>
+[pid    17] <... read resumed>, "\220F\205\3\0\1\0\0\0\1\0\1\nkubernetes\7default\3svc\tdebug-lab\3svc\7cluster\5local\0\0\1\0\1\7cluster\5local\0\0\6\0\1\0\0\0\36\0D\2ns\3dns\7cluster\5local\0\nhostmaster\7cluster\5local\0k&K<\0\0\34 \0\0\7\10\0\1Q\200\0\0\0\36\0\0)\4\320\0\0\0\0\0\0", 1232) = 172
+[pid    28] <... connect resumed>)      = 0
+[pid    28] read(8, 0xc0002c0500, 1232) = -1 EAGAIN (Resource temporarily unavailable)
+[pid    30] read(8, "\37U\205\3\0\1\0\0\0\1\0\1\nkubernetes\7default\3svc\tdebug-lab\3svc\7cluster\5local\0\0\34\0\1\7cluster\5local\0\0\6\0\1\0\0\0\36\0D\2ns\3dns\7cluster\5local\0\nhostmaster\7cluster\5local\0k&K<\0\0\34 \0\0\7\10\0\1Q\200\0\0\0\36\0\0)\4\320\0\0\0\0\0\0", 1232) = 172
+[pid    30] connect(7, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("10.96.0.10")}, 16) = 0
+[pid    28] connect(8, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("10.96.0.10")}, 16) = 0
+[pid    30] read(7, 0xc0002c0a00, 1232) = -1 EAGAIN (Resource temporarily unavailable)
+[pid    13] read(7 <unfinished ...>
+[pid    28] read(8 <unfinished ...>
+[pid    13] <... read resumed>, "B\271\205\3\0\1\0\0\0\1\0\1\nkubernetes\7default\3svc\3svc\7cluster\5local\0\0\34\0\1\7cluster\5local\0\0\6\0\1\0\0\0\36\0D\2ns\3dns\7cluster\5local\0\nhostmaster\7cluster\5local\0k&K<\0\0\34 \0\0\7\10\0\1Q\200\0\0\0\36\0\0)\4\320\0\0\0\0\0\0", 1232) = 162
+[pid    28] <... read resumed>, "2\373\205\3\0\1\0\0\0\1\0\1\nkubernetes\7default\3svc\3svc\7cluster\5local\0\0\1\0\1\7cluster\5local\0\0\6\0\1\0\0\0\36\0D\2ns\3dns\7cluster\5local\0\nhostmaster\7cluster\5local\0k&K<\0\0\34 \0\0\7\10\0\1Q\200\0\0\0\36\0\0)\4\320\0\0\0\0\0\0", 1232) = 162
+[pid    28] connect(7, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("10.96.0.10")}, 16) = 0
+[pid    13] --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=1, si_uid=65532} ---
+[pid    17] connect(8, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("10.96.0.10")}, 16) = 0
+[pid    28] read(7, "pN\205\0\0\1\0\1\0\0\0\1\nkubernetes\7default\3svc\7cluster\5local\0\0\1\0\1\nkubernetes\7default\3svc\7cluster\5local\0\0\1\0\1\0\0\0\36\0\4\n`\0\1\0\0)\4\320\0\0\0\0\0\0", 1232) = 117
+[pid    17] read(8, "\353\243\205\0\0\1\0\0\0\1\0\1\nkubernetes\7default\3svc\7cluster\5local\0\0\34\0\1\7cluster\5local\0\0\6\0\1\0\0\0\36\0D\2ns\3dns\7cluster\5local\0\nhostmaster\7cluster\5local\0k&K<\0\0\34 \0\0\7\10\0\1Q\200\0\0\0\36\0\0)\4\320\0\0\0\0\0\0", 1232) = 158
+[pid    17] connect(7, {sa_family=AF_INET, sin_port=htons(443), sin_addr=inet_addr("10.96.0.1")}, 16) = -1 EINPROGRESS (Operation in progress)
+[pid    17] read(7, 0xc00028e480, 576)  = -1 EAGAIN (Resource temporarily unavailable)
+[pid    28] read(7, "\26\3\3\0z\2\0\0v\3\3\320\5S\n\3\343lU\343\214Q\307\350\253\230\356?8\367B\255N\2545\3647A<\247ThO u\371\337\356@\7\220W\25F\313<u\201\303\312\345\313)\332\232mX\33\242\305\271\17\325\215\2\272\23\1\0\0.\0+\0\2\3\4\0003\0$\0\35\0 3\303\24\5\\\367\222\v5B\0175dh\214\343F\256\10\227\0045\235_\346\343d\367F\v\256\30\24\3\3\0\1\1\27\3\3\0\33\314!\200\17\272\307\273.y\267\2334\351kk9\340\234\2014\27,>\256Fy\345\27\3\3\0\216t\305\320\301\352\210\321u\317\221\204Q\320\207\23\35\20v\250\363\351^\360\242\302\230\217\263%M"..., 576) = 576
+[pid    28] read(7, "9\357\23\340\2\t5\372\f\313k\245m\354\34Ho\6\211\314\30H\3760\3724\26\332C=\346\261\345\30\202,12\347!\273Z\226\234\177.\f\342o6\360>Q\254\305\354\27r\345\1\336\326\235\220C\354\236\262\31+P\221o0\223\10\78\363u\317\20\264\373\377\207\270+4\26\242y\211WN\205W\344\373?\0\271n\266\351\322e4\354HK\345\243\301\2\277\237u=\223\215n\254\330\367_LA4\35 \215{\222\221`\377\257I&\213\316A~'\341x\2\373\267\320\243Q\377F\332\232\366]\317\361]\216.\321F\370\352:5\223:l\373\21\2337&\21Aj3d\355\234\217\26o\233vOY\201?\214\343gJ\360\201"..., 1784) = 1059
+[pid    17] read(7, 0xc000209800, 2048) = -1 EAGAIN (Resource temporarily unavailable)
+[pid    30] read(7, "\27\3\3\4\263\362\364K\254\337\36\212\273\3722\2337F\217+'X3%\314\n?\303\313\234F6T>\244PB\356r$\246\357\234$4h?\262-\244f\321{Q\203\363\305g\376\255CQG\325\6\362\34\330\25p&\333\227o\246Q\"\220KCg\35\242\200\247\324\270h2\242\344\6\303\346\307\331H\323\20\255H\4\350\326\"\277\236\346]\24\372j\236\2\225\205\324\250\217\r\271\313s\216\f\2\334\257c\177\341\266\301(\35E\2341\374m\35\5\265\321\26\30\226\332<\261\30\202\233\262\236R[+\354H\263\325~\374\304Q\222\355\224\274?\215\355\235\344\276\337\265\271\306\fl\300\207\7\304\316/\212p\352Z\365\254\357\311\375W\302$"..., 2048) = 2048
+[pid    30] read(7, ",\302#'\370\257\236\f\30|\366\21\274\217[u\28\0E\344\250\276\322\303\240\255[\264[\314\250\t\367\304(\262xr'\242[\315\301F'\377\22\301\36\336\27\242\360\214\315p\2063\201v\350.\363-\237\231\222\211C\375Nq7\342\17B\323BP\223m\256\231\245\35\36\324\337\347\2233Sz\27\0032\316\303\326\32^\237jG\232\203\3470\344P\307\353\34\365\327R\0214\277\261f\33\263\320\\\216fc]\35\27\f\342\222\276\2271oZH\36\240\363(g\351\222g\201a\261\331^'\230u\233\372\3548\223Z\277\212u\3\252+b\0\35\264\375\376%\373\344\320\2101\6T\310\374\v\326\223\3342](\26\212\217\332O\337*\353"..., 4024) = 4024
+[pid    17] --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=1, si_uid=65532} ---
+[pid    13] read(6, "GET /healthz HTTP/1.1\r\nHost: 10.244.0.31:8081\r\nUser-Agent: kube-probe/1.37\r\nAccept: */*\r\nConnection: close\r\n\r\n", 4096) = 110
+[pid    17] read(6, 0xc0003a6191, 1)    = -1 EAGAIN (Resource temporarily unavailable)
+[pid    17] read(6, "GET /healthz HTTP/1.1\r\nHost: 10.244.0.31:8081\r\nUser-Agent: kube-probe/1.37\r\nAccept: */*\r\nConnection: close\r\n\r\n", 4096) = 110
+[pid    28] read(5, "\1\0\0\0\0\0\0\0", 8) = 8
+[pid    30] read(6, 0xc0001843d1, 1)    = -1 EAGAIN (Resource temporarily unavailable)
+[pid    17] connect(7, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("10.96.0.10")}, 16) = 0
+[pid    13] connect(8, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("10.96.0.10")}, 16) = 0
+[pid    17] read(7, 0xc000345900, 1232) = -1 EAGAIN (Resource temporarily unavailable)
+[pid    28] read(7 <unfinished ...>
+[pid    13] read(8 <unfinished ...>
+[pid    28] <... read resumed>, "f\302\205\3\0\1\0\0\0\1\0\1\nkubernetes\7default\3svc\tdebug-lab\3svc\7cluster\5local\0\0\34\0\1\7cluster\5local\0\0\6\0\1\0\0\0\36\0D\2ns\3dns\7cluster\5local\0\nhostmaster\7cluster\5local\0k&K<\0\0\34 \0\0\7\10\0\1Q\200\0\0\0\36\0\0)\4\320\0\0\0\0\0\0", 1232) = 172
+[pid    13] <... read resumed>, 0xc000106000, 1232) = -1 EAGAIN (Resource temporarily unavailable)
+[pid    13] read(8, "\366\5\205\3\0\1\0\0\0\1\0\1\nkubernetes\7default\3svc\tdebug-lab\3svc\7cluster\5local\0\0\1\0\1\7cluster\5local\0\0\6\0\1\0\0\0\36\0D\2ns\3dns\7cluster\5local\0\nhostmaster\7cluster\5local\0k&K<\0\0\34 \0\0\7\10\0\1Q\200\0\0\0\36\0\0)\4\320\0\0\0\0\0\0", 1232) = 172
+[pid    13] connect(7, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("10.96.0.10")}, 16) = 0
+[pid    17] connect(8, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("10.96.0.10")}, 16) = 0
+[pid    13] read(7, 0xc000106f00, 1232) = -1 EAGAIN (Resource temporarily unavailable)
+[pid    17] read(8, "\27\237\205\3\0\1\0\0\0\1\0\1\nkubernetes\7default\3svc\3svc\7cluster\5local\0\0\1\0\1\7cluster\5local\0\0\6\0\1\0\0\0\36\0D\2ns\3dns\7cluster\5local\0\nhostmaster\7cluster\5local\0k&K<\0\0\34 \0\0\7\10\0\1Q\200\0\0\0\36\0\0)\4\320\0\0\0\0\0\0", 1232) = 162
+[pid    28] read(7, "{`\205\3\0\1\0\0\0\1\0\1\nkubernetes\7default\3svc\3svc\7cluster\5local\0\0\34\0\1\7cluster\5local\0\0\6\0\1\0\0\0\36\0D\2ns\3dns\7cluster\5local\0\nhostmaster\7cluster\5local\0k&K<\0\0\34 \0\0\7\10\0\1Q\200\0\0\0\36\0\0)\4\320\0\0\0\0\0\0", 1232) = 162
+[pid    28] connect(7, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("10.96.0.10")}, 16) = 0
+[pid    17] connect(8, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("10.96.0.10")}, 16) = 0
+[pid    28] read(7, 0xc000107400, 1232) = -1 EAGAIN (Resource temporarily unavailable)
+[pid    17] read(8 <unfinished ...>
+[pid    13] read(7 <unfinished ...>
+[pid    17] <... read resumed>, 0xc000268a00, 1232) = -1 EAGAIN (Resource temporarily unavailable)
+~ # strace -f -s 120 -e trace=openat,mkdirat,unlinkat,rename,write -e signal=none -p 1 -o /tmp/s.txt &
+~ # sleep 20; kill %1
+strace: Process 1 attached with 12 threads
+~ # grep -E 'EROFS|EACCES|EPERM|strace: Process 30 detached
+ENOENT|Ostrace: Process 31 detached
+strace: Process 29 detached
+_CRstrace: Process 17 detached
+EAT|O_WRstrace: Process 16 detached
+ONLY|strace: Process 15 detached
+mkdirat'strace: Process 14 detached
+ /tmp/strace: Process 13 detached
+s.txt | hstrace: Process 12 detached
+ead strace: Process 11 detached
+-30
+strace: Process 1 detached
+strace: Process 28 detached
+[1]+  Terminated                 strace -f -s 120 -e trace=openat,mkdirat,unlinkat,rename,write -e signal=none -p 1 -o /tmp/s.txt
+~ # grep -E 'serviceaccount|/tmp|/var|/home' /tmp/s.txt | head -20
+~ # MSYS_NO_PATHCONV=1 kubectl get --raw /api/v1/namespaces/debug-lab/pods --as=system:serviceaccount:debug-lab:reporter | wc 
+-c
+sh: kubectl: not found
+0
+~ # wc -l /tmp/s.txt
+43 /tmp/s.txt
+~ # grep -c -E 'EROFS|EACCES|EPERM' /tmp/s.txt
+0
+~ # cat /tmp/s.txt | cut -c1-200
+30    write(5, "\1\0\0\0\0\0\0\0", 8)   = 8
+30    write(8, "\255\370\1\0\0\1\0\0\0\0\0\1\nkubernetes\7default\3svc\tdebug-lab\3svc\7cluster\5local\0\0\34\0\1\0\0)\4\320\0\0\0\0\0\0", 79 <unfinished ...>
+13    write(7, "\306\211\1\0\0\1\0\0\0\0\0\1\nkubernetes\7default\3svc\tdebug-lab\3svc\7cluster\5local\0\0\1\0\1\0\0)\4\320\0\0\0\0\0\0", 79 <unfinished ...>
+30    <... write resumed>)              = 79
+13    <... write resumed>)              = 79
+31    write(7, "\357\340\1\0\0\1\0\0\0\0\0\1\nkubernetes\7default\3svc\3svc\7cluster\5local\0\0\34\0\1\0\0)\4\320\0\0\0\0\0\0", 69) = 69
+30    write(8, "\5o\1\0\0\1\0\0\0\0\0\1\nkubernetes\7default\3svc\3svc\7cluster\5local\0\0\1\0\1\0\0)\4\320\0\0\0\0\0\0", 69) = 69
+30    write(7, "\177i\1\0\0\1\0\0\0\0\0\1\nkubernetes\7default\3svc\7cluster\5local\0\0\34\0\1\0\0)\4\320\0\0\0\0\0\0", 65) = 65
+31    write(8, "c\211\1\0\0\1\0\0\0\0\0\1\nkubernetes\7default\3svc\7cluster\5local\0\0\1\0\1\0\0)\4\320\0\0\0\0\0\0", 65) = 65
+31    write(7, "\26\3\1\1\3\1\0\0\377\3\3ON#\216n\215F\373{w\326\230\247\360\367\206({<\314\302#\316BO\243\236\207\222{\2\214 \375Z\224\373\"|\304\225m\227\2002c\355\25_3mM\261h\233\356\245BW\344k|e4.
+30    write(7, "\24\3\3\0\1\1\27\3\3\0\31\276u]\0\217/ml\2323d\320D\263\344\t\3\300m\246z\244\204\325j\27\3\3\0005\251\20\366y\3K\v\32|.]\36\202\232\212c\224z\n\203\ftd7\36+\23w\257\306=\335\274\366\2
+31    write(7, "\27\3\3\4\263\206\306G\374\344\22\356.v\211\327\220\276(\"\21\1773\323%\265\200\220\340\26\361\332\01665\20\275j\0065\345\344\225!\t:6_?\303\1\313\214|W\n\252\316\254\312\25\233T\327\3
+31    write(7, "\27\3\3\0\315v\235A\366\304\\\321@\350\274(Q.j\260\205hi|\260\317\243Q\36\221-\25\r\230\0061\242j\221C^\2466&#O\363\272\23\326!jL!\275c\211\340\202>63\364\301\317kM\304\33\243[\\\263N\
+28    write(7, "\27\3\3\0\23HY~jR\4\376$\252| \"\200\23tC\252Ri", 24) = 24
+30    write(2, "2026/12/19 09:29:49 pod list failed: parse pod list: unexpected end of JSON input\n", 82) = 82
+30    write(2, "2026/12/19 09:29:49 GET /healthz -> 503 (from 10.244.0.1:39382)\n", 64) = 64
+30    write(6, "HTTP/1.1 503 Service Unavailable\r\nContent-Type: application/json\r\nDate: Sat, 19 Dec 2026 09:29:49 GMT\r\nContent-Length: 7"..., 222) = 222
+30    write(2, "2026/12/19 09:29:54 GET /healthz -> 503 (from 10.244.0.1:39386)\n", 64) = 64
+30    write(6, "HTTP/1.1 503 Service Unavailable\r\nContent-Type: application/json\r\nDate: Sat, 19 Dec 2026 09:29:54 GMT\r\nContent-Length: 7"..., 222) = 222
+13    write(5, "\1\0\0\0\0\0\0\0", 8)   = 8
+28    write(7, "\260\277\1\0\0\1\0\0\0\0\0\1\nkubernetes\7default\3svc\tdebug-lab\3svc\7cluster\5local\0\0\34\0\1\0\0)\4\320\0\0\0\0\0\0", 79) = 79
+30    write(8, "T\32\1\0\0\1\0\0\0\0\0\1\nkubernetes\7default\3svc\tdebug-lab\3svc\7cluster\5local\0\0\1\0\1\0\0)\4\320\0\0\0\0\0\0", 79) = 79
+30    write(7, "O\247\1\0\0\1\0\0\0\0\0\1\nkubernetes\7default\3svc\3svc\7cluster\5local\0\0\34\0\1\0\0)\4\320\0\0\0\0\0\0", 69 <unfinished ...>
+31    write(8, "\256\216\1\0\0\1\0\0\0\0\0\1\nkubernetes\7default\3svc\3svc\7cluster\5local\0\0\1\0\1\0\0)\4\320\0\0\0\0\0\0", 69 <unfinished ...>
+30    <... write resumed>)              = 69
+31    <... write resumed>)              = 69
+28    write(7, "|F\1\0\0\1\0\0\0\0\0\1\nkubernetes\7default\3svc\7cluster\5local\0\0\34\0\1\0\0)\4\320\0\0\0\0\0\0", 65 <unfinished ...>
+30    write(8, "\20m\1\0\0\1\0\0\0\0\0\1\nkubernetes\7default\3svc\7cluster\5local\0\0\1\0\1\0\0)\4\320\0\0\0\0\0\0", 65 <unfinished ...>
+28    <... write resumed>)              = 65
+30    <... write resumed>)              = 65
+30    write(7, "\26\3\1\1\3\1\0\0\377\3\3\344\352\311\326W\376\275\31\367\351_\2\205w\205\337\30\0076h7\225\1]o'mdP\3\377# \337K3c\233 \311\3316\264\236R\232\343\226\372\362<=\276\244\362\307\21e\354:
+28    write(7, "\24\3\3\0\1\1\27\3\3\0\31\337\216\27\307x\366\274:\332\367m\\.\332@@\237w\246|\217\242\34\365\212\27\3\3\0005\264\330X\351\216\310z\351\6\0076&\346T\265hY\351\235i4f\235\326\246\365\31
+28    write(7, "\27\3\3\4\263\206z.\3\205\306\304d3\17\335ZF\247E\36.\314\240\310m6\256m.\247\362\371\243\246P/\240\16I\1\351\362=l\203\223TC\214\305b\31\2535\332\233!\256)q\241L\254\330e\312\260\361}
+28    write(7, "\27\3\3\0\315\22's\373\235U-\324+I^\r\306\34]*wQ(\337$\25\301\16\333\227\341\313\302\1\346\314\327B\17\225@\30|\227\v\331\217d\f\6\346(IF\235\317x9\316\326\t'\266UV\234\346\304\324\247
+13    write(7, "\27\3\3\0\23p\307]\374\215\371\374\251\270\f-\20=\267\n\367p\334\351", 24 <unfinished ...>
+28    write(2, "2026/12/19 09:30:00 pod list failed: parse pod list: unexpected end of JSON input\n", 82 <unfinished ...>
+13    <... write resumed>)              = 24
+28    <... write resumed>)              = 82
+28    write(2, "2026/12/19 09:30:00 GET /healthz -> 503 (from 10.244.0.1:48916)\n", 64) = 64
+28    write(6, "HTTP/1.1 503 Service Unavailable\r\nContent-Type: application/json\r\nDate: Sat, 19 Dec 2026 09:30:00 GMT\r\nContent-Length: 7"..., 222) = 222
+31    write(5, "\1\0\0\0\0\0\0\0", 8)   = 8
+31    write(2, "2026/12/19 09:30:04 GET /healthz -> 503 (from 10.244.0.1:48926)\n", 64) = 64
+31    write(6, "HTTP/1.1 503 Service Unavailable\r\nContent-Type: application/json\r\nDate: Sat, 19 Dec 2026 09:30:04 GMT\r\nContent-Length: 7"..., 222) = 222
+~ # MSYS_NO_PATHCONV=1 kubectl get --raw /api/v1/namespaces/debug-lab/pods --as=system:serviceaccount:debug-lab:reporter | wc 
+-c
+sh: kubectl: not found
+0
+~ # kubectl -n debug-lab get pods --no-headers | wc -l^C
+
+~ # exit
+Session ended, the ephemeral container will not be restarted but may be reattached using 'kubectl attach reporter-54677cbb78-lmzpl -c debugger-pdzrl -n debug-lab -i -t' if it is still running
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab
+$ MSYS_NO_PATHCONV=1 kubectl get --raw /api/v1/namespaces/debug-lab/pods --as=system:serviceaccount:debug-lab:reporter | wc -c
+55966
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab
+$ kubectl -n debug-lab get pods --no-headers | wc -l
+7
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab
+$ grep -a -oE '[A-Z][A-Z0-9_]{3,}' /proc/1/root/eb-debug-app | sort -u | grep -iE 'LIMIT|MAX|CACHE|PORT|URL|TIMEOUT|SELECTOR|NAMESPACE|API|TOKEN|HOST' | head -40
+grep: /proc/1/root/eb-debug-app: No such file or directory
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab
+$ kubectl -n debug-lab set env deploy/reporter GODEBUG=http2debug=2
+deployment.apps/reporter env updated
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab
+$ sleep 25
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab
+$ kubectl -n debug-lab logs -l app=reporter --tail=100 | grep -v healthz | cut -c1-220
+2026/12/19 09:34:12 eb-debug-app 2.0.0 starting: mode=reporter pod=reporter-5cb9586445-r5tqn listening on :8081 (image default is 8081; set PORT to override)
+2026/12/19 09:34:18 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:34:28 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:29:22 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:29:32 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:29:42 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:29:52 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:30:02 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:30:08 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:30:18 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:30:28 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:30:38 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:30:48 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:30:58 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:31:08 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:31:18 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:31:28 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:31:38 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:31:48 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:31:58 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:32:08 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:32:18 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:32:26 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:32:36 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:32:46 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:32:56 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:33:06 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:33:16 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:33:26 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:33:34 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:33:43 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:33:53 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:34:03 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:34:13 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:34:23 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:34:33 pod list failed: parse pod list: unexpected end of JSON input
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab
+$ kubectl -n debug-lab set env deploy/reporter GODEBUG-
+deployment.apps/reporter env updated
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab
+$ kubectl -n debug-lab get pods,job
+NAME                            READY   STATUS      RESTARTS   AGE
+pod/backend-b854bd95c-j4prx     1/1     Running     0          33m
+pod/gateway-7f5f4bd597-8xrlt    1/1     Running     0          33m
+pod/metrics-d644d866b-7scll     1/1     Running     0          33m
+pod/migrate-2jlwc               0/1     Completed   0          36m
+pod/reporter-5cb9586445-r5tqn   0/1     Running     0          54s
+pod/reporter-845954fd47-9ldq7   0/1     Running     0          19m
+pod/worker-55cd5c65dd-qlwvm     1/1     Running     0          24m
+
+NAME                STATUS     COMPLETIONS   DURATION   AGE
+job.batch/migrate   Complete   1/1           6s         36m
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab
+$ ./scenario.sh reset
+==> removing the lab
+release "debug-lab" uninstalled
+namespace "debug-lab" deleted
+Removed. Note: this does NOT restore the chart files — use git for that.
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab
+$ kubectl -n debug-lab get pods,job
+No resources found in debug-lab namespace.
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab
+$ ./scenario.sh up
+==> applying cluster environment (cluster-state/)
+namespace/debug-lab created
+Error from server (NotFound): error when creating "cluster-state\\limits.yaml": namespaces "debug-lab" not found
+==> installing the broken chart
+Release "debug-lab" does not exist. Installing it now.
+NAME: debug-lab
+LAST DEPLOYED: Sat Dec 19 15:05:43 2026
+NAMESPACE: debug-lab
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+NOTES:
+debug-lab installed into namespace debug-lab.
+
+Goal state:
+  * migrate Job: Completed
+  * backend, gateway, worker, reporter, metrics: all pods Running and 1/1 Ready
+  * gateway /status reports {"self":"ok","backend":"ok",...}
+
+Check your progress at any time:
+  ./scenario.sh verify
+
+Lab is (partially) installed. Investigate with kubectl, fix the chart,
+re-run './scenario.sh up' to apply your fixes, and './scenario.sh verify'
+to check progress.
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab
+$ kubectl -n debug-lab get pods,job
+NAME                            READY   STATUS      RESTARTS   AGE
+pod/backend-64b799c9c4-b256z    1/1     Running     0          18s
+pod/gateway-64459675f6-hfh6f    1/1     Running     0          18s
+pod/metrics-758cd6c755-rt6t4    1/1     Running     0          18s
+pod/migrate-bg5xq               0/1     Completed   0          18s
+pod/reporter-54677cbb78-pv24q   0/1     Running     0          18s
+pod/worker-89d8c47d7-dkhmq      1/1     Running     0          18s
+
+NAME                STATUS     COMPLETIONS   DURATION   AGE
+job.batch/migrate   Complete   1/1           6s         18s
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab
+$ ./scenario.sh verify
+==> verifying goal state in namespace debug-lab
+  PASS  migrate Job completed
+  PASS  deployment backend: 1/1 ready
+  PASS  deployment gateway: 1/1 ready
+  PASS  deployment worker: 1/1 ready
+  FAIL  deployment reporter: 0/1 ready
+  PASS  deployment metrics: 1/1 ready
+  PASS  no pods in CrashLoopBackOff
+  PASS  ServiceAccount debug-lab/reporter can list pods
+  PASS  backend answers on http://backend:8080/healthz
+  PASS  gateway /status reports backend=ok
+  FAIL  reporter /report does not return a pod count
+
+2 check(s) failing, 9 passing. Keep digging — every failure is a symptom.
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab
+$ kubectl -n debug-lab get pods,job
+NAME                            READY   STATUS      RESTARTS   AGE
+pod/backend-64b799c9c4-b256z    1/1     Running     0          52s
+pod/gateway-64459675f6-hfh6f    1/1     Running     0          52s
+pod/metrics-758cd6c755-rt6t4    1/1     Running     0          52s
+pod/migrate-bg5xq               0/1     Completed   0          52s
+pod/reporter-54677cbb78-pv24q   0/1     Running     0          52s
+pod/worker-89d8c47d7-dkhmq      1/1     Running     0          52s
+
+NAME                STATUS     COMPLETIONS   DURATION   AGE
+job.batch/migrate   Complete   1/1           6s         52s
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab
+$ kubectl logs pod/pod/reporter-54677cbb78-pv24q -n debug-lab
+error: arguments in resource/name form may not have more than one slash
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab
+$ kubectl logs pod/reporter-54677cbb78-pv24q -n debug-lab
+2026/12/19 09:35:44 eb-debug-app 2.0.0 starting: mode=reporter pod=reporter-54677cbb78-pv24q listening on :8081 (image default is 8081; set PORT to override)
+2026/12/19 09:35:49 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:35:49 GET /healthz -> 503 (from 10.244.0.1:33470)
+2026/12/19 09:35:54 GET /healthz -> 503 (from 10.244.0.1:33474)
+2026/12/19 09:35:59 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:35:59 GET /healthz -> 503 (from 10.244.0.1:43948)
+2026/12/19 09:36:04 GET /healthz -> 503 (from 10.244.0.1:43954)
+2026/12/19 09:36:09 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:36:09 GET /healthz -> 503 (from 10.244.0.1:46796)
+2026/12/19 09:36:14 GET /healthz -> 503 (from 10.244.0.1:46800)
+2026/12/19 09:36:19 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:36:19 GET /healthz -> 503 (from 10.244.0.1:38970)
+2026/12/19 09:36:24 GET /healthz -> 503 (from 10.244.0.1:38974)
+2026/12/19 09:36:29 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:36:29 GET /healthz -> 503 (from 10.244.0.1:43886)
+2026/12/19 09:36:34 GET /healthz -> 503 (from 10.244.0.1:43902)
+2026/12/19 09:36:39 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:36:39 GET /healthz -> 503 (from 10.244.0.1:40474)
+2026/12/19 09:36:44 GET /healthz -> 503 (from 10.244.0.1:40488)
+2026/12/19 09:36:48 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:36:48 GET /healthz -> 503 (from 10.244.0.1:40492)
+2026/12/19 09:36:53 GET /healthz -> 503 (from 10.244.0.1:58586)
+2026/12/19 09:36:58 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:36:58 GET /healthz -> 503 (from 10.244.0.1:58592)
+2026/12/19 09:37:03 GET /healthz -> 503 (from 10.244.0.1:41822)
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab
+$ kubectl describe pod/reporter-54677cbb78-pv24q -n debug-lab
+Name:             reporter-54677cbb78-pv24q
+Namespace:        debug-lab
+Priority:         0
+Service Account:  reporter
+Node:             dev-cluster-control-plane/172.18.0.2
+Start Time:       Sat, 19 Dec 2026 15:05:43 +0530
+Labels:           app=reporter
+                  app.kubernetes.io/managed-by=Helm
+                  app.kubernetes.io/part-of=eb-debug-lab
+                  helm.sh/chart=debug-lab-2.0.0
+                  pod-template-hash=54677cbb78
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.36
+IPs:
+  IP:           10.244.0.36
+Controlled By:  ReplicaSet/reporter-54677cbb78
+Containers:
+  reporter:
+    Container ID:   containerd://a69e543749a0a10e37d73acbf9f197d4ec7750c2dcbe201e9921e62174b8d415
+    Image:          docker.io/ebinterview/eb-debug-app:1.0.1
+    Image ID:       docker.io/ebinterview/eb-debug-app@sha256:17f41698c10f5c18693339281b92d3cfef16d9fcffcad440a24e7ab19e05c443
+
+    Port:           8081/TCP (http)
+    Host Port:      0/TCP (http)
+    State:          Running
+      Started:      Sat, 19 Dec 2026 15:05:44 +0530
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      cpu:     200m
+      memory:  128Mi
+    Requests:
+      cpu:      50m
+      memory:   64Mi
+    Readiness:  http-get http://:8081/healthz delay=3s timeout=3s period=5s #success=1 #failure=3
+    Environment:
+      NAMESPACE:  debug-lab (v1:metadata.namespace)
+      APP_MODE:   reporter
+      APP_NAME:   reporter
+      VERSION:    2.0.0
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-hng5n (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-hng5n:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                From               Message
+  ----     ------     ----               ----               -------
+  Normal   Scheduled  104s               default-scheduler  Successfully assigned debug-lab/reporter-54677cbb78-pv24q to dev-cluster-control-plane
+  Normal   Pulled     103s               kubelet            spec.containers{reporter}: Container image "docker.io/ebinterview/eb-debug-app:1.0.1" already present on machine and can be accessed by the pod
+  Normal   Created    103s               kubelet            spec.containers{reporter}: Container created
+  Normal   Started    103s               kubelet            spec.containers{reporter}: Container started
+  Warning  Unhealthy  4s (x20 over 98s)  kubelet            spec.containers{reporter}: Readiness probe failed: HTTP probe failed with statuscode: 503
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab
+$ kubectl -n debug-lab debug -it reporter-54677cbb78-pv24q --image=busybox:1.36 --target=reporter -- sh
+Targeting container "reporter". If you don't see processes from this container it may be because the container runtime doesn't support this feature.
+Defaulting debug container name to debugger-6lg42.
+All commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+/ # 
+/ # 
+/ # strings -n 5 /proc/1/root/eb-debug-app | grep -E '^[A-Z][A-Z0-9_]{3,}$' | sort -u | head -60
+A1I1Q1Y1
+AEADID
+BXAGB
+C2NGM
+C2Q1D2O1
+C7HSY
+CERTIFIC
+DOWNGRD
+EDDDDDDAAAADDEEE
+EDDDDDDHDDDED
+H18K1
+H3W8L1
+H8H9K8
+HHHHH
+I8H9K8
+IHH9KH
+IIIIIIIIIII
+JJJJJJJJJJJJJJJJ
+JKJHH
+KDFID
+L9YPA
+M8N0M
+NOPQRSTUVW
+OEOEUEUE
+OUUUUUU
+P0H9P
+P0H9S0
+P98S9
+PPH9SP
+PROPFINDH9
+PXH9SX
+PY8SY
+Q8H9Q
+RVQ0R
+S0H9P0
+S8H9P8
+SPH9PP
+TUUUUUUUUUUUU
+TUUUUUUUUUUUUU
+UEEAA
+UUUUU
+UUUUUUUU
+UUUUUUUUH
+UUUUUUUUU
+UUUUUUUUUUU
+UUUUUUUUUUUUU
+UUUUUUUUUUUUUU
+UUUUUUUUUUUUUUUU
+UUUUUUUUUUUUUUUUUUUUU
+UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU
+WEBPVP
+X0H9Y
+YW615
+Z0E3Z4
+/ # strings -n 5 /proc/1/root/eb-debug-app | grep -iE 'pod list|/api/v1|limit|timeout|max' | head -30
+timeout:H98A
+timeout:E1
+timeout:
+timeout:I
+timeout:I
+:max-
+limit
+Limit
+maxpc
+isMax
+MaxAge
+Timeout
+timeout
+maxSize
+        readLimit
+        IsTimeout
+        maxStrLen
+MaxVersion
+MaxPathLen
+gomaxprocs
+setMaxSize
+maxReadSize
+MaxHandlers
+IdleTimeout
+ReadTimeout
+idleTimeout
+PingTimeout
+pingTimeout
+maxStreamID
+*os.timeout
+/ # exit
+Session ended, the ephemeral container will not be restarted but may be reattached using 'kubectl attach reporter-54677cbb78-pv24q -c debugger-6lg42 -n debug-lab -i -t' if it is still running
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab
+$ MSYS_NO_PATHCONV=1 kubectl get --raw /api/v1/namespaces/debug-lab/pods --as=system:serviceaccount:debug-lab:reporter | wc -c
+44256
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab
+$ kubectl -n debug-lab debug -it reporter-54677cbb78-pv24q --image=busybox:1.36 --target=reporter -- sh
+Targeting container "reporter". If you don't see processes from this container it may be because the container runtime doesn't support this feature.
+Defaulting debug container name to debugger-69x4l.
+All commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+/ # 
+/ # 
+/ # strings -n 4 /proc/1/root/eb-debug-app | grep -E '^main\.' | sort -u | head -40
+main.(*gateway).check
+main.(*gateway).check.deferwrap1
+main.(*gateway).healthz
+main.(*gateway).healthz-fm
+main.(*gateway).healthz.Printf.func1
+main.(*gateway).status
+main.(*gateway).status-fm
+main.(*reporter).healthz
+main.(*reporter).healthz-fm
+main.(*reporter).listPods
+main.(*reporter).listPods.deferwrap1
+main.(*reporter).refresh
+main.(*reporter).refresh.Printf.func1
+main.(*reporter).refresh.deferwrap1
+main.(*reporter).report
+main.(*reporter).report-fm
+main.(*statusRecorder).Header
+main.(*statusRecorder).Write
+main.(*statusRecorder).WriteHeader
+main.(*worker).beat
+main.(*worker).healthz
+main.(*worker).healthz-fm
+main.(*worker).setState
+main.(*worker).setState.deferwrap1
+main.env
+main.init
+main.init.func1
+main.main
+main.main.Printf.func3
+main.main.Printf.func5
+main.main.func1
+main.main.func2
+main.main.func2.Printf.1
+main.main.withAccessLog.func4
+main.newReporter
+main.newWorker
+main.newWorker.func1
+main.newWorker.func1.Printf.1
+main.newWorker.func1.deferwrap1
+main.rootHandler
+/ # strings -n 4 /proc/1/root/eb-debug-app | grep -E 'CACHE_DIR|PORT|BACKEND_URL|serviceaccount|kubernetes\.default|/pods|labe
+lSelector|fieldSelector|limit=' | head -30
+netTTLPORT8081modeselfpodsnullbooltruejson'\''IdleOpenHost&lt;&gt;idlehttp1080DATAPINGPOSTHEADEtag0x%xdateetagfromhostlinkvarypathDateconngzip%x
+ stack=[ minLC=  maxpc=         stack=[ minutes status= etypes avx512bwavx512vlnetedns0[::1]:53shutdowninvalid address raw-readreadfromunixgram2.5.4.102.5.4.112.5.4.17Receivedif-rangeNO_PROXYno_proxygo/typesnet/httpgo/buildavx512cdavx512eravx512pfavx512dqClassANYQuestionunhealthyheartbeatNAMESPACEnamespaceCACHE_DIRtlsrsakex%s %x %x
+Handshake of type omitemptyimage/bmpimage/gifimage/pngvideo/avifont/woffParseUint[%v = %d]data_flowauthoritywebsocketnet/http.HTTP/1.1 HTTP/1.0 <a href="video/mp4succeededSee OtherUse ProxyForbiddenNot FoundToo EarlyTrailer: protocol nil errorcontinued244140625interruptbus errorWednesdaySeptemberlocaltimebad indirreflect: timerSendpollCacheprofBlockstackpoolhchanLeafwbufSpansGC (idle)mSpanDeadinittracescavtracepanicwaitchan sendpreemptedcoroutinesignal 32signal 33signal 34signal 35signal 36signal 37signal 38signal 39signal 40signal 41signal 42signal 43signal 44signal 45signal 46signal 47signal 48signal 49signal 50signal 51signal 52signal 53signal 54signal 55signal 56signal 57signal 58signal 59signal 60signal 61signal 62signal 63signal 64copystackLINUX_2.6interface -> node= ms cpu,  (forced) wbuf1.n= wbuf2.n= s.limit= s.state= B work ( B exp.)  marked   unmarked in use)
+ runqueue= stopwait= runqsize= gfreecnt= throwing= spinning=atomicand8float64nanfloat32nan ptrSize=  targetpc= until pc=unknown pcruntime: ggoroutine /etc/hostsgetsockoptnetlinkribsetsockoptunixpacket  netGo = base_nonceimpossiblePOSTALCODEParseAddr(invalid IPcomplex128t.Kind == Content-IdMessage-IdHTTP_PROXYhttp_proxyexecerrdothttp2debugcrypto/tlswinsymlinkavx512ifmaavx512vbmiavx512vnniavx512gfniavx512vaesavx512bf16ClassCSNETClassCHAOSAdditionalskipping: backend_urlBACKEND_URL.WithCancel.WithValue(tls10servertls: alert(local errorc e traffictraffic updApplicationinvalid oidMarshalJSONMarshalTextshort writehttp-serverhttp2serverhttp2clientENABLE_PUSHEND_HEADERS/index.html ErrCode=%v, settings:retry-afterstream_idleack_mysterybad_connectnil contextmoreGeneralTTL expiredEarly HintsBad RequestBad Gateway/dev/stdout/dev/stderrunreachable30517578125bad addressfile existsbroken pipebad messagealarm clockstack faulttime: file SHA-512/224SHA-512/256BLAKE2s-256BLAKE2b-256BLAKE2b-384BLAKE2b-512assistQueuenetpollInitreflectOffsglobalAllocmSpanManualstart traceclobberfreegccheckmarkscheddetailunspecifiedcgocall nil s.nelems=   of size  ) returned runtime: p  ms clock,  nBSSRoots=runtime: P  exp.) for minTrigger=GOMEMLIMIT=bad m value, elemsize= freeindex= span.list=, npages = , a123456=[ p->status= in status  idleprocs= gcwaiting= schedtick= timerslen= mallocing=bad timedivfloat64nan1float64nan2float64nan3float32nan2GOTRACEBACK) at entry+ (targetpc= , plugin: runtime: g : frame.sp=created by submissionsi/o timeoutpsk_id_hashbad argSizemethodargs(reflect.SetIn-Reply-ToReturn-Pathfinal tokenHTTPS_PROXYhttps_proxygocachehashgocachetestarchive/tarcrypto/x509archive/zipavx512vnniwavx512vbmi2ClassHESIODauthoritiesadditionalseb-debug-appContent-Typetlsunsafeekmclose notifyremote errorc hs traffics hs trafficc ap traffics ap trafficECDSA-SHA256ECDSA-SHA384ECDSA-SHA512SSL_CERT_DIRshort bufferhttpmuxgo121image/x-iconPUSH_PROMISECONTINUATIONCookie.Valuecontent-typemax-forwardshttp2debug=1http2debug=2out of rangepush_promisedata_on_idleheaders_evendup_trailers100-continuerecv_goaway_moreSpecificMulti-StatusNot ModifiedUnauthorizedI'm a teapotNot Extendedproxyconnectcan't happen152587890625762939453125illegal seekinvalid slothost is downchild exitedI/O possiblesweepWaiterstraceStringsspanSetSpinemspanSpecialtraceTypeTabgcBitsArenasmheapSpecialgcpacertraceharddecommitmadvdontneeddumping heapchan receivelfstack.push span.limit= span.state=bad flushGen MB stacks, worker mode  nDataRoots= nSpanRoots= wbuf1=<nil> wbuf2=<nil> gcscandone runtime: gp= found at *( s.elemsize= B (
+unknown address type command not supportedPrecondition RequiredInternal Server Error186264514923095703125931322574615478515625block device requiredread-only file systempackage not installedlink has been severedstale NFS file handlestate not recoverabletrace/breakpoint trapuser defined signal 1user defined signal 2virtual timer expiredtime zone offset hourunsupported operationnegative shift amountsystem goroutine waitconcurrent map writes/gc/heap/allocs:bytesruntime: work.nwait=  previous allocCount=, levelBits[level] = runtime: searchIdx = defer on system stackpanic on system stackasync stack too large_cgo_unsetenv missingstartm: m is spinningstartlockedm: m has pfindrunnable: wrong ppreempt at unknown pcreleasep: invalid argcheckdead: runnable gruntime: newstack at runtime: newstack sp=runtime: confused by  pcHeader.textStart= timer data corruptionsingle-request-reopenparsenetlinkrouteattrmessage limit reachedsequence tag mismatchIPv4 address too longunexpected slice size of unexported methodunexpected value stepreflect.Value.SetZeroreflect.Value.Pointerreflect.Value.SetUintbad type in compare: bufio: negative countinvalid scalar lengthBACKEND_URL is not seterror decoding messageinappropriate fallbackECDSAWithP256AndSHA256ECDSAWithP384AndSHA384ECDSAWithP521AndSHA512/etc/ssl/ca-bundle.pemx509: malformed issuer into Go struct field json: unknown field %qhttp2: frame too largewrite on closed bufferbody closed by handlerapplication/postscriptDEBUG_HTTP2_GOROUTINESMAX_CONCURRENT_STREAMSframe_data_pad_too_bigaccess-control-max-ageinvalid Trailer key %qinvalid HTTP header %sunexpected empty hpackmalformed HTTP requestmalformed HTTP versionX-Content-Type-OptionsUnsupported Media Type4656612873077392578125argument list too longcannot allocate memoryremote address changedprotocol not availableprotocol not supportedaddress already in usenetwork is unreachable/lib/time/zoneinfo.zipreflectlite.Value.Typereflectlite.Value.Elemoverflowing coordinateinteger divide by zeroCountPagesInUse (test)ReadMetricsSlow (test)trace reader (blocked)trace goroutine statusGC weak to strong waitSIGSTKFLT: stack faultSIGTSTP: keyboard stopsend on closed channelcall not at safe pointgetenv before env initinterface conversion: freeIndex is not validoldoverflow is not nils.freeindex > s.nelemsbad sweepgen in refillspan has no free spaceruntime: out of memory/gc/scan/globals:bytes/gc/heap/frees:objectsruntime: work.nwait = runtime:scanstack: gp=scanstack - bad statusheadTailIndex overflowruntime.main not on m0set_crosscall2 missingbad g->status in readywirep: invalid p stateassembly checks failed received during fork
+/cpu/classes/idle:cpu-seconds/cpu/classes/user:cpu-seconds/gc/heap/allocs-by-size:bytes/gc/stack/starting-size:bytesgc done but gcphase != _GCoffruntime: p.gcMarkWorkerMode= scanobject of a noscan objectruntime: marking free object addspecial on invalid pointerruntime: summary max pages = runtime: levelShift[level] = doRecordGoroutineProfile gp1=runtime: eventfd failed with tried to unpin non-Go pointerruntime: sudog with non-nil centersyscall inconsistent bp entersyscall inconsistent sp gfput: bad status (not Gdead)LockOSThread nesting overflowsemacquire not on the G stackruntime: split stack overflowstring concatenation too longinvalid function symbol tabletrace: reading after shutdownruntime: traceback stuck. pc=tried to trace dead goroutineruntime: impossible type kindcrypto/aes: invalid key size crypto/des: invalid key size crypto/rc4: invalid key size mismatched local address typeunknown IP protocol specifiedmlkem768: invalid seed lengthinteger not minimally-encodedzero length OBJECT IDENTIFIER20060102150405.999999999Z0700pkcs12: odd-length BMP stringreflect: Key of non-map type  cannot be converted to type mime: invalid media parameterbufio.Scanner: token too longinvalid P256 element encodinghttps://kubernetes.default.svcprotocol version not supportedx509: invalid ECDSA parametersx509: SAN dNSName is malformedx509: malformed issuerUniqueIDlooking for beginning of valuein exponent of numeric literalstream error: stream ID %d; %vframe_settings_ack_with_lengthillegal window increment valueHEADERS frame with stream ID 0frame_continuation_zero_streamhttp2: decoded hpack field %+vrunning on the wrong goroutineaccess-control-request-headershttp2: panic serving %v: %v
+startTheWorld: inconsistent mp->nextpruntime: unexpected SPWRITE function all goroutines are asleep - deadlock!cipher: message authentication failedcrypto/cipher: invalid buffer overlapcrypto/cipher: incorrect GCM tag sizechacha20poly1305: plaintext too largegodebug: unexpected IncNonDefault of out does not point to an integer typeexplicitly tagged member didn't matcheach group must have 4 or less digitsreflect: Bits of non-arithmetic Type reflect: NumField of non-struct type reflect: OverflowInt of non-int type reflect: funcLayout of non-func type reflect.Value.Bytes of non-byte slicereflect.Value.Bytes of non-byte arrayreflect.Value.Bytes of non-rune slicemethod ABI and value ABI do not alignreflect.Value.Convert: value of type bisect.Hash: unexpected argument typetoo many Authorities to pack (>65535)too many Additionals to pack (>65535)%s/api/v1/namespaces/%s/pods?limit=100tls: invalid ServerKeyExchange messageexpected an Ed25519 public key, got %Tinternal error: unknown signature typetls: server selected unsupported grouptls: server selected unsupported curvetls: missing ServerKeyExchange messagetls: internal error: unsupported curvex509: invalid subject alternative namex509: invalid authority key identifierx509: empty name constraints extensionx509: cannot validate certificate for after decimal point in numeric literalfailed to parse Location header %q: %vhttp2: server connection from %v on %phttp: Accept error: %v; retrying in %v1110223024625156540423631668090820312555511151231257827021181583404541015625can not access a needed shared librarytime: missing Location in call to Dateindex out of range [%x] with length %ymakechan: invalid channel element typeunreachable method called. linker bug?concurrent map iteration and map writeelem size not a multiple of elem aligngcBgMarkWorker: blackening not enabledcannot read stack of running goroutineruntime: blocked read on free polldescruntime: sudog with non-false isSelectarg size to reflect.call more than 1GBv could not fit in traceBytesPerNumbercrypto/sha256: invalid hash state sizechacha20poly1305: ciphertext too largecrypto/sha512: invalid hash state sizeinternal error: unknown string type %dasn1: Unmarshal recipient value is nilIPv4 field has octet with leading zeromime: expected slash after first tokeninvalid P224 compressed point encodinginvalid P256 compressed point encodinginvalid P384 compressed point encodinginvalid P521 compressed point encodingGODEBUG sys/cpu: unknown cpu feature "insufficient data for base length typetls: unsupported certificate curve (%s)tls: internal error: wrong nonce lengthchain is not signed by an acceptable CAx509: invalid subject alternative namesx509: invalid NameConstraints extensionx509: failed to parse URI constraint %qmath/big: buffer too small to fit value because it doesn't contain any IP SANshttp: putIdleConn: keep alives disabledusername/password authentication failed277555756156289135105907917022705078125transport endpoint is already connected2006-01-02 15:04:05.999999999 -0700 MSTmismatched count during itab table copyout of memory allocating heap arena map/cpu/classes/gc/mark/assist:cpu-seconds/cpu/classes/scavenge/total:cpu-seconds/memory/classes/profiling/buckets:bytesmspan.sweep: bad span state after sweepruntime: blocked write on free polldescruntime.Pinner: object already unpinnedsuspendG from non-preemptible goroutineruntime: casfrom_Gscanstatus failed gp=stack growth not allowed in system calltraceback: unexpected SPWRITE function traceRegion: alloc with concurrent dropcipher: incorrect tag size given to GCMhpke: LabeledExpand failed unexpectedlytags don't match (%d vs %+v) %+v %s @%dasn1: Unmarshal recipient value is nil IPv4 field must have at least one digitreflect: OverflowUint of non-uint type reflect.MakeMapWithSize of non-map typeinvalid indexed representation index %dtime: Stop called on uninitialized Timeroversized record received with length %dtls: received empty certificates messagex509: malformed extension critical fieldx509: cannot parse IP address of length %s %q is not permitted by any constrainthttp2: timeout awaiting response headersFrame accessor called on non-owned Frameinternal error: expecting non-nil streamrequest header %q is not valid in HTTP/2http2: Transport encoding header %q = %qprotocol error: headers after END_STREAMwriteData(stream=%d, p=%d, endStream=%v)host contains '{' (missing initial '/'?)bad wildcard segment (must end with '}')13877787807814456755295395851135253906256938893903907228377647697925567626953125ryuFtoaFixed32 called with negative precaddress family not supported by protocolerrors: target must be a non-nil pointercrypto/rsa: input must be hashed messagersa: internal error: inconsistent lengthinvalid span in heapArena for user arenabulkBarrierPreWrite: unaligned argumentsruntime: typeBitsBulkBarrier with type  refill of span with free space remaining/cpu/classes/scavenge/assist:cpu-secondsruntime.SetFinalizer: first argument is failed to acquire lock to reset capacitymarkWorkerStop: unknown mark worker modecannot free workbufs when work.full != 0runtime: out of memory: cannot allocate runtime: netpollBreak write failed with stopTheWorld: broken CPU time accountingglobal runq empty with non-zero runqsizemust be able to track idle limiter eventgoroutine stack size is not a power of 2crypto/cipher: message too large for GCMcrypto/cipher: output smaller than inputchacha20poly1305: invalid buffer overlapNumericString contains invalid charactercannot represent time as GeneralizedTimeMapIter.Key called on exhausted iteratorreflect.Value.SetBytes of non-byte slicereflect.Value.setRunes of non-rune slicemalformed MIME header: missing colon: %qevictOldest(%v) on table with %v entriesedwards25519: use of uninitialized Pointtls: internal error: unsupported key (%T)invalid value length: expected %d, got %dx509: cannot parse URI %q: invalid domainwriteEndsStream called on nil writeFramerinvariant; can't close stream in state %vhttp2: server ignoring unknown setting %vWriteHeader called after Handler finishedhttp2: no cached connection was availablehttp2: Transport health check failure: %vhttp2: invalid Upgrade request header: %qtransport got GOAWAY with error code = %vunexpected call to os.Exit(0) during test34694469519536141888238489627838134765625strconv: illegal AppendInt/FormatInt baseclone(CLONE_PIDFD) failed to return pidfdtime: Reset called on uninitialized TimerTime.UnmarshalBinary: unsupported versioncan't call pointer on a non-pointer Valuebytes.Buffer.WriteTo: invalid Write countbytes.Reader.WriteTo: invalid Write count closed, unable to open /dev/null, errno=runtime: typeBitsBulkBarrier without type/memory/classes/metadata/mspan/free:bytesruntime.SetFinalizer: second argument is gcSweep being done but phase is not GCoffobjects added out of order or overlappingmheap.freeSpanLocked - invalid stack freemheap.freeSpanLocked - invalid span stateattempted to add zero-sized address rangeruntime: blocked read on closing polldescstopTheWorld: not stopped (stopwait != 0) received on thread with no signal stack
+traceStopReadCPU called with trace enabledattempted to trace a bad status for a proccrypto/sha1: invalid hash state identifierpoly1305: write to MAC after Sum or VerifyPrintableString contains invalid characterMapIter.Value called on exhausted iteratorreflect: cannot convert slice with length internal error: call to runtimeSource.Seedinsufficient data for resource body lengthreadiness failed: backend not reachable: %vtls: received unexpected key update messagetls: server did not select an ALPN protocoltls: server sent unrequested session tickettls: received malformed key_share extensiontls: invalid early data for QUIC connectionx509: failed to parse dnsName constraint %qmultiple Read calls return no data or errornet/http: timeout awaiting response headerstimeout waiting for SETTINGS frames from %vhttp2: server closing client connection: %vhttp2: unexpected ALPN protocol %q; want %qTransport: unhandled response frame type %Thttp2: too many 1xx informational responsesError enabling Transport HTTP/2 support: %vmult64bitPow10: power of 10 is out of rangeinterrupted system call should be restartedreflect: nil type passed to Type.Implementsruntime: opened unexpected file descriptor /memory/classes/metadata/mcache/inuse:bytesruntime.SetFinalizer: first argument is nilruntime.SetFinalizer: finalizer already setgcBgMarkWorker: unexpected gcMarkWorkerModenon in-use span found with specials bit setgrew heap, but no adequate free space foundroot level max pages doesn't fit in summaryruntime.Pinner: argument is not a pointer: runtime: releaseSudog with non-nil gp.paramunknown runnable goroutine during bootstrapruntime: casfrom_Gscanstatus bad oldval gp=runtime:stoplockedm: lockedg (atomicstatus=methodValueCallFrameObjs is not in a moduleexplicit time type given to non-time memberbufio: tried to rewind past start of bufferchunked encoding contains too much non-dataedwards25519: invalid point encoding lengthtls: server's Finished message was incorrecttls: server sent an incorrect legacy versiontls: unexpected ECH extension in serverHellox509: invalid RDNSequence: invalid attributex509: internal error: cannot parse domain %qcrypto/x509: error fetching intermediate: %whttp: putIdleConn: too many idle connectionsconnection exceeded flow control window sizehttp2: could not negotiate protocol mutuallyhttp2: invalid Connection request header: %qhttp: Request.ContentLength=%d with nil Bodymult128bitPow10: power of 10 is out of range using value obtained using unexported fieldspan on userArena.faultList has invalid sizeruntime: lfstack.push invalid packing: node=out of memory allocating heap arena metadataruntime: cannot remap pages in address space/cpu/classes/scavenge/background:cpu-secondsruntime: unexpected metric registration for gcmarknewobject called while doing checkmarkactive sweepers found at start of mark phaseno P available, write barriers are forbiddencannot trace user goroutine on its own stackunsafe.Slice: ptr is nil and len is not zerocipher: NewGCM requires 128-bit block ciphercrypto/sha256: invalid hash state identifiercrypto/sha512: invalid hash state identifierreflect: funcLayout with interface receiver reflect: slice length out of range in SetLenencoding alphabet contains newline characterencoding alphabet includes duplicate symbolsmime: unexpected content after media subtypeinsufficient data for calculated length type/var/run/secrets/kubernetes.io/serviceaccountcontext: internal error: missing cancel errortls: internal error: unexpected renegotiationx509: IP constraint contained invalid mask %xx509: certificate signed by unknown authorityjson.RawMessage: UnmarshalJSON on nil pointerhttp: putIdleConn: connection is in bad statehttp: no Client.Transport or DefaultTransportinvalid request :path %q from URL.Opaque = %qunbuffered done channel passed in for type %THTTP/1.1 %d %s%sUnsupported transfer encodingnet/http: internal error: connCount underflowcannot send after transport endpoint shutdownreflect: nil type passed to Type.AssignableTocrypto/rsa: message too long for RSA key sizetransitioning GC to the same state as before?produced a trigger greater than the heap goaltried to run scavenger from another goroutineruntime: failed mSpanList.remove span.npages=exitsyscall: syscall frame is no longer validunsafe.String: ptr is nil and len is not zerozero length explicit tag was not an asn1.Flagmath/big: cannot unmarshal %q into a *big.Intreflect: internal error: invalid method indexbufio.Scanner: Read returned impossible countw must be at least 2 by the definition of NAFparsing/packing of this section has completedPSSWithSHA256PSSWithSHA384PSSWithSHA512Ed25519tls: server chose an unconfigured cipher suitetls: failed to parse certificate from server: tls: server did not echo the legacy session IDtls: server accepted 0-RTT with the wrong ALPNtls: received new session ticket from a clientx509: failed to unmarshal elliptic curve pointx509: failed to parse rfc822Name constraint %qx509: malformed signature algorithm identifierGOAWAY close timer fired; closing conn from %vinternal error: cannot create stream with id 0http2: Transport creating client conn %p to %vprotocol error: received DATA after END_STREAMclient sent an HTTP request to an HTTPS servernet/http: internal error: misuse of tryDelivernet/http: too many 1xx informational responsesTime.UnmarshalJSON: input is not a JSON stringbytes.Reader.UnreadByte: at beginning of sliceed25519: internal error: setting scalar failedslice bounds out of range [:%x] with length %ypanicwrap: unexpected string after type name: memory reservation exceeds address space limittried to park scavenger from another goroutinereleased less than one physical page of memory (bad use of unsafe.Pointer? try -d=checkptr)
+crypto/ecdh: internal error: nistec ScalarBaseMult failed for a fixed-size inputx509: a root or intermediate certificate is not authorized to sign for this name: refusing to use HTTP_PROXY value in CGI environment; see golang.org/s/cgihttpproxyx509: issuer has name constraints but leaf contains unknown or unconstrained name:  (possibly because of %q while trying to verify candidate authority certificate %q)json: invalid use of ,string struct tag, trying to unmarshal unquoted value into %vtls: downgrade attempt detected, possibly due to a MitM attack or a broken middleboxx509: signature algorithm specifies an %s public key, but have public key of type %Thttp: WriteHeader called with both Transfer-Encoding of %q and a Content-Length of %dreflect.Value.Interface: cannot return value obtained from unexported field or methodtls: MinVersion must be >= VersionTLS13 if EncryptedClientHelloConfigList is populatedtls: MaxVersion must be >= VersionTLS13 if EncryptedClientHelloConfigList is populatedx509: a root or intermediate certificate is not authorized for an extended key usage: reflect: New of type that may not be allocated in heap (possibly undefined cgo C type)http2: server sent GOAWAY and closed the connection; LastStreamID=%v, ErrCode=%v, debug=%qtls: unexpected encrypted_client_hello extension in server hello despite ECH being acceptedtls: handshake hash for a client certificate requested after discarding the handshake buffertls: unsupported certificate: private key is *ed25519.PrivateKey, expected ed25519.PrivateKeyb3312fa7e23ee7e4988e056be3f82d19181d9c6efe8141120314088f5013875ac656398d8a2ed19d2a85c8edd3ec2aefaa87ca22be8b05378eb1c71ef320ad746e1d3b628ba79b9859f741e082542a385502f25dbf55296c3a545e3872760ab73617de4a96262c6f5d9e98bf9292dc29f8f41dbd289a147ce9da3113b5f0b8c00a60b1ce1d7e819d7a431d7c90ea0e5fhttp: RoundTripper implementation (%T) returned a *Response with content length %d but a nil BodyNoClientCertRequestClientCertRequireAnyClientCertVerifyClientCertIfGivenRequireAndVerifyClientCertcipher: the nonce can't have zero length, or the security of the key will be immediately compromisedeb-debug-app %s starting: mode=%s pod=%s listening on :%s (image default is %s; set PORT to override)cgocheck > 1 mode is no longer supported at runtime. Use GOEXPERIMENT=cgocheck2 at build time instead.HTTP/1.1 400 Bad Request
+ the process needs a writable directory at %s (mount a volume there, or set CACHE_DIR)HTTP/1.1 431 Request Header Fields Too Large
+/ # ^C
+
+/ # exit
+Session ended, the ephemeral container will not be restarted but may be reattached using 'kubectl attach reporter-54677cbb78-pv24q -c debugger-69x4l -n debug-lab -i -t' if it is still running
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab
+$ # 1. In rbac.yaml, set verbs back to ["get", "list"] (watch had no effect)
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab
+$ ./scenario.sh reset
+==> removing the lab
+release "debug-lab" uninstalled
+namespace "debug-lab" deleted
+Removed. Note: this does NOT restore the chart files — use git for that.
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab
+$ ./scenario.sh up
+==> applying cluster environment (cluster-state/)
+namespace/debug-lab created
+Error from server (NotFound): error when creating "cluster-state\\limits.yaml": namespaces "debug-lab" not found
+==> installing the broken chart
+Release "debug-lab" does not exist. Installing it now.
+NAME: debug-lab
+LAST DEPLOYED: Sat Dec 19 15:11:54 2026
+NAMESPACE: debug-lab
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+NOTES:
+debug-lab installed into namespace debug-lab.
+
+Goal state:
+  * migrate Job: Completed
+  * backend, gateway, worker, reporter, metrics: all pods Running and 1/1 Ready
+  * gateway /status reports {"self":"ok","backend":"ok",...}
+
+Check your progress at any time:
+  ./scenario.sh verify
+
+Lab is (partially) installed. Investigate with kubectl, fix the chart,
+re-run './scenario.sh up' to apply your fixes, and './scenario.sh verify'
+to check progress.
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab
+$ ./scenario.sh up      # second run, because limits.yaml fails before the namespace exists
+==> applying cluster environment (cluster-state/)
+limitrange/debug-lab-guardrails created
+namespace/debug-lab unchanged
+==> installing the broken chart
+Release "debug-lab" has been upgraded. Happy Helming!
+NAME: debug-lab
+LAST DEPLOYED: Sat Dec 19 15:11:56 2026
+NAMESPACE: debug-lab
+STATUS: deployed
+REVISION: 2
+DESCRIPTION: Upgrade complete
+TEST SUITE: None
+NOTES:
+debug-lab installed into namespace debug-lab.
+
+Goal state:
+  * migrate Job: Completed
+  * backend, gateway, worker, reporter, metrics: all pods Running and 1/1 Ready
+  * gateway /status reports {"self":"ok","backend":"ok",...}
+
+Check your progress at any time:
+  ./scenario.sh verify
+
+Lab is (partially) installed. Investigate with kubectl, fix the chart,
+re-run './scenario.sh up' to apply your fixes, and './scenario.sh verify'
+to check progress.
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab
+$ sleep 60
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab (main)
+$ kubectl -n debug-lab get pods
+NAME                        READY   STATUS      RESTARTS   AGE
+backend-64b799c9c4-8cvkt    1/1     Running     0          64s
+gateway-64459675f6-xzgws    1/1     Running     0          64s
+metrics-758cd6c755-jlj96    1/1     Running     0          64s
+migrate-rt9vp               0/1     Completed   0          64s
+reporter-54677cbb78-fcmdq   0/1     Running     0          64s
+worker-89d8c47d7-pdbsb      1/1     Running     0          64s
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab (main)
+$ MSYS_NO_PATHCONV=1 kubectl get --raw /api/v1/namespaces/debug-lab/pods --as=system:serviceaccount:debug-lab:reporter | wc -c
+42723
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab (main)
+$ kubectl -n debug-lab logs -l app=reporter --tail=5
+2026/12/19 09:42:42 GET /healthz -> 503 (from 10.244.0.1:49740)
+2026/12/19 09:42:47 GET /healthz -> 503 (from 10.244.0.1:49756)
+2026/12/19 09:42:52 pod list failed: parse pod list: unexpected end of JSON input
+2026/12/19 09:42:52 GET /healthz -> 503 (from 10.244.0.1:58944)
+2026/12/19 09:42:57 GET /healthz -> 503 (from 10.244.0.1:58960)
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab (main)
+$ ./scenario.sh verify
+==> verifying goal state in namespace debug-lab
+  PASS  migrate Job completed
+  PASS  deployment backend: 1/1 ready
+  PASS  deployment gateway: 1/1 ready
+  PASS  deployment worker: 1/1 ready
+  FAIL  deployment reporter: 0/1 ready
+  PASS  deployment metrics: 1/1 ready
+  PASS  no pods in CrashLoopBackOff
+  PASS  ServiceAccount debug-lab/reporter can list pods
+  PASS  backend answers on http://backend:8080/healthz
+  PASS  gateway /status reports backend=ok
+  FAIL  reporter /report does not return a pod count
+
+2 check(s) failing, 9 passing. Keep digging — every failure is a symptom.
+
+sivak@LAPTOP-T1S35IN8 MINGW64 /d/project/Enterpricebot/lab (main)
+$ 
+
+
+
+history
+
+ 1  ls
+    2  gitit
+    3  git init
+    4  git add remote origin 
+    5  git add remote origin https://github.com/nitheeshk03/SmartStudentPassSystem.gi
+    6  git remote add origin
+    7  git remote add origin https://github.com/nitheeshk03/SmartStudentPassSystem.gi
+    8  git ckeckout -b main
+    9  git checkout -b main
+   10  ls
+   11  git commit -m "signup and landingpage with navigation"
+   12  git add *
+   13  git commit -m "signup and landingpage with navigation"
+   14  git config --global user.email "you@example.com"
+   15  git config --global user.email "2020cs0013@svce.ac.in"
+   16   git config --global user.name "Your Name"
+   17   git config --global user.name "sivakumaru2002"
+   18  git commit -m "signup and landingpage with navigation"
+   19  git push origin main
+   20  git remote add origin https://github.com/nitheeshk03/SmartStudentPassSystem.gi
+   21  git remote add origin https://github.com/nitheeshk03/SmartStudentPassSyste
+   22  git remote set-url origin https://github.com/nitheeshk03/SmartStudentPassSyste
+   23  git remote add origin https://github.com/nitheeshk03/SmartStudentPassSystem.git
+   24  git remote set-url origin https://github.com/nitheeshk03/SmartStudentPassSystem.git
+   25  git push origin main
+   26  git pull origin main
+   27  git push origin main
+   28  git init
+   29  git branch -a
+   30  git add *
+   31  git commit -m "history"
+   32  git push origin
+   33  git pull origin main
+   34  git add *
+   35  git commit -m "history"
+   36  git push origin
+   37  git pull origin main
+   38  git add *
+   39  git commit -m "landing page"
+   40  git push origin
+   41  git pull origin
+   42  cd lab
+   43  script -q part4-session.log
+   44  ./scenario.sh up
+   45  kubectl -n debug-lab get pods,job
+   46  kubectl -n debug-lab get events --sort-by=.lastTimestamp | tail -30
+   47  kubectl -n debug-lab describe pod -l app=<failing-app>
+   48  kubectl -n debug-lab describe pod -l 
+   49  kubectl -n debug-lab describe pod 
+   50  kubectl get ns
+   51  kubectl get pods -n debug-lab 
+   52  kubectl -n debug-lab logs job/migrate
+   53  kubectl -n debug-lab logs kubectl -n debug-lab logs job/migrate
+   54  kubectl -n debug-lab logs backend-7948fd6b4b-48ghg
+   55  kubectl -n debug-lab logs backend-7948fd6b4b-48ghg --previous
+   56  ./scenario.sh reset
+   57  ./scenario.sh up
+   58  kubectl -n debug-lab get pods,job
+   59  kubectl -n debug-lab logs job/migrate
+   60  kubectl -n debug-lab logs pod/backend-794c558bfb-jvn7l
+   61  kubectl -n debug-lab logs pod/gateway-7d4f69bfb-p8ccm
+   62   kubectl -n debug-lab get pods,job
+   63  ./scenario.sh up  
+   64  kubectl -n debug-lab get limitrange
+   65  kubectl -n debug-lab rollout restart deploy
+   66  kubectl -n debug-lab get pods,job
+   67  kubectl -n debug-lab logs pod/worker-85c774d568-c6j2s --previous
+   68  kubectl -n debug-lab describe pod worker-85c774d568-c6j2s | grep -A6 "Last State"
+   69  kubectl -n debug-lab logs -l app=worker --previous --tail=30
+   70  kubectl -n debug-lab describe pod -l app=worker | grep -A8 "Last State"
+   71  kubectl -n debug-lab logs -l app=worker --tail=30
+   72  ./scenario.sh up
+   73  kubectl -n debug-lab rollout status deploy/worker --timeout=90s
+   74  kubectl -n debug-lab get pods,job
+   75  kubectl -n debug-lab logs -l app=worker --tail=5
+   76  kubectl -n debug-lab get deploy worker -o jsonpath='{.spec.template.spec.volumes}{"\n"}{.spec.template.spec.containers[0].volumeMounts}{"\n"}'
+   77  kubectl -n debug-lab logs -l app=reporter --tail=10
+   78  kubectl -n debug-lab describe pod -l app=reporter | grep -A6 -i "events:"
+   79  kubectl auth can-i list pods -n debug-lab --as=system:serviceaccount:debug-lab:reporter
+   80  kubectl -n debug-lab get rolebinding reporter-read -o jsonpath='{.subjects}{"\n"}'
+   81  ./scenario.sh up
+   82  kubectl -n debug-lab get deploy worker -o jsonpath='{.spec.template.spec.containers[0].volumeMounts}{"\n"}'
+   83  # 1. What the reporter's identity actually receives from the API
+   84  kubectl get --raw /api/v1/namespaces/debug-lab/pods --as=system:serviceaccount:debug-lab:reporter | head -c 300; echo
+   85  # 2. Does it also need watch? (the brief says the reporter "watches")
+   86  kubectl auth can-i watch pods -n debug-lab --as=system:serviceaccount:debug-lab:reporter
+   87  # 3. Startup lines, which may show what URL or mode it uses
+   88  kubectl -n debug-lab logs -l app=reporter --tail=-1 | head -5
+   89  # 4. ServiceAccount and pod settings that affect API access
+   90  kubectl -n debug-lab get sa reporter -o yaml
+   91  kubectl -n debug-lab get deploy reporter -o jsonpath='{.spec.template.spec.serviceAccountName}{"  "}{.spec.template.spec.automountServiceAccountToken}{"\n"}'
+   92  kubectl -n debug-lab get pods,job
+   93  kubectl get --raw /api/v1/namespaces/debug-lab/pods --as=system:serviceaccount:debug-lab:reporter | head -c 300; echo
+   94  kubectl auth can-i watch pods -n debug-lab --as=system:serviceaccount:debug-lab:reporter
+   95  kubectl -n debug-lab get sa reporter -o yaml
+   96  kubectl -n debug-lab get deploy reporter -o jsonpath='{.spec.template.spec.automountServiceAccountToken}{"\n"}'
+   97  kubectl -n debug-lab logs deploy/reporter | head -5
+   98  kubectl -n debug-lab get limitrange
+   99  ./scenario.sh verify
+  100  kubectl -n debug-lab run apitest --rm -i --restart=Never --image=curlimages/curl:8.8.0   --overrides='{"spec":{"serviceAccountName":"reporter"}}' --command -- sh -c '
+T=$(cat /var/run/secrets/kubernetes.io/serviceaccount/token)
+curl -sk -m5 -o /dev/null -w "list=%{http_code}\n" -H "Authorization: Bearer $T" https://kubernetes.default.svc/api/v1/namespaces/debug-lab/pods
+curl -sk -m5 -o /dev/null -w "watch=%{http_code}\n" -H "Authorization: Bearer $T" "https://kubernetes.default.svc/api/v1/namespaces/debug-lab/pods?watch=true"'
+  101  ./scenario.sh up
+  102  kubectl auth can-i watch pods -n debug-lab --as=system:serviceaccount:debug-lab:reporter
+  103  kubectl -n debug-lab delete pod -l app=reporter
+  104  kubectl -n debug-lab rollout status deploy/reporter --timeout=90s
+  105  kubectl -n debug-lab logs -l app=reporter --tail=5
+  106  ./scenario.sh verify
+  107  kubectl -n debug-lab get pods -l app=reporter -o wide
+  108  kubectl -n debug-lab get events --sort-by=.lastTimestamp | grep -i reporter | tail -10
+  109  kubectl -n debug-lab debug -it $(kubectl -n debug-lab get pod -l app=reporter -o name | head -1)   --image=busybox:1.36 --target=reporter -- sh
+  110  kubectl -n debug-lab run apitest --rm -i --restart=Never --image=curlimages/curl:8.8.0   --overrides='{"spec":{"serviceAccountName":"reporter"}}' --command -- sh -c '
+T=$(cat /var/run/secrets/kubernetes.io/serviceaccount/token)
+curl -sk -m5 -i -H "Authorization: Bearer $T" https://kubernetes.default.svc/api/v1/namespaces/debug-lab/pods | head -c 600'
+  111  helm get manifest debug-lab -n debug-lab | grep -B2 -A40 "name: reporter$" | head -120
+  112  kubectl -n debug-lab get networkpolicy,resourcequota,limitrange
+  113  kubectl -n debug-lab debug -it $(kubectl -n debug-lab get pod -l app=reporter -o name | head -1)   --image=busybox:1.36 --target=reporter -- sh
+  114  kubectl -n debug-lab get rs -l app=reporter
+  115  kubectl -n debug-lab get deploy reporter -o yaml
+  116  kubectl -n debug-lab debug -it $(kubectl -n debug-lab get pod -l app=reporter -o name | head -1)   --image=nicolaka/netshoot --target=reporter --profile=sysadmin -- sh
+  117  strace -f -s 200 -e trace=openat,connect $(for t in $(ls /proc/1/task); do echo -n "-p $t "; done) 2>&1 | head -60
+  118  strace -f -s 200 -e trace=openat,connect $(for t in $(ls /proc/1/task); do echo -n "-p $t "; done) 2>&1 | head -60
+  119  kubectl -n debug-lab debug -it $(kubectl -n debug-lab get pod -l app=reporter -o name | head -1)   --image=nicolaka/netshoot --target=reporter --profile=sysadmin -- sh
+  120  kubectl -n debug-lab describe pod -l app=reporter | grep -A8 -i "debugger-pdzrl"
+  121  kubectl get pods -n debug-lab
+  122  kubectl -n debug-lab attach -it reporter-54677cbb78-lmzpl -c debugger-pdzrl
+  123  MSYS_NO_PATHCONV=1 kubectl get --raw /api/v1/namespaces/debug-lab/pods --as=system:serviceaccount:debug-lab:reporter | wc -c
+  124  kubectl -n debug-lab get pods --no-headers | wc -l
+  125  grep -a -oE '[A-Z][A-Z0-9_]{3,}' /proc/1/root/eb-debug-app | sort -u | grep -iE 'LIMIT|MAX|CACHE|PORT|URL|TIMEOUT|SELECTOR|NAMESPACE|API|TOKEN|HOST' | head -40
+  126  kubectl -n debug-lab set env deploy/reporter GODEBUG=http2debug=2
+  127  sleep 25
+  128  kubectl -n debug-lab logs -l app=reporter --tail=100 | grep -v healthz | cut -c1-220
+  129  kubectl -n debug-lab set env deploy/reporter GODEBUG-
+  130  kubectl -n debug-lab get pods,job
+  131  ./scenario.sh reset
+  132  kubectl -n debug-lab get pods,job
+  133  ./scenario.sh up
+  134  kubectl -n debug-lab get pods,job
+  135  ./scenario.sh verify
+  136  kubectl -n debug-lab get pods,job
+  137  kubectl logs pod/pod/reporter-54677cbb78-pv24q -n debug-lab
+  138  kubectl logs pod/reporter-54677cbb78-pv24q -n debug-lab
+  139  kubectl describe pod/reporter-54677cbb78-pv24q -n debug-lab
+  140  kubectl -n debug-lab debug -it reporter-54677cbb78-pv24q --image=busybox:1.36 --target=reporter -- sh
+  141  MSYS_NO_PATHCONV=1 kubectl get --raw /api/v1/namespaces/debug-lab/pods --as=system:serviceaccount:debug-lab:reporter | wc -c
+  142  kubectl -n debug-lab debug -it reporter-54677cbb78-pv24q --image=busybox:1.36 --target=reporter -- sh
+  143  # 1. In rbac.yaml, set verbs back to ["get", "list"] (watch had no effect)
+  144  ./scenario.sh reset
+  145  ./scenario.sh up
+  146  ./scenario.sh up      # second run, because limits.yaml fails before the namespace exists
+  147  sleep 60
+  148  kubectl -n debug-lab get pods
+  149  MSYS_NO_PATHCONV=1 kubectl get --raw /api/v1/namespaces/debug-lab/pods --as=system:serviceaccount:debug-lab:reporter | wc -c
+  150  kubectl -n debug-lab logs -l app=reporter --tail=5
+  151  ./scenario.sh verify
+  152  history'
+
+  153  history'
+  154  history
